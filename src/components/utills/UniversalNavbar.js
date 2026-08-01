@@ -1,5 +1,5 @@
 import React from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const UniversalNavbar = () => {
   const location = useLocation();
@@ -18,9 +18,9 @@ const UniversalNavbar = () => {
     <header className="border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 md:px-6 lg:px-8">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 text-sm font-bold text-white">
+          <a href="/" className="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-900 text-sm font-bold text-white">
             Q
-          </div>
+          </a>
           <div>
             <h1 className="text-lg font-semibold text-slate-900">Qalib admin Panel</h1>
             <p className="text-xs text-slate-500">Admin workspace</p>
