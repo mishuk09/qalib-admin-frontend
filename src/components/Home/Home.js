@@ -54,6 +54,30 @@ const Home = () => {
     setCurrentPage(pageNumber);
   };
 
+  const getPaginationItems = () => {
+    if (totalPages <= 5) {
+      return Array.from({ length: totalPages }, (_, index) => index + 1);
+    }
+
+    const pages = new Set([1, totalPages, currentPage]);
+
+    if (currentPage > 1) pages.add(currentPage - 1);
+    if (currentPage < totalPages) pages.add(currentPage + 1);
+
+    const sortedPages = [...pages].sort((a, b) => a - b);
+    const items = [];
+
+    sortedPages.forEach((page, index) => {
+      const previousPage = sortedPages[index - 1];
+      if (index > 0 && page - previousPage > 1) {
+        items.push("...");
+      }
+      items.push(page);
+    });
+
+    return items;
+  };
+
   const handleDelete = async (email) => {
     if (!window.confirm("Are you sure you want to delete this user?")) return;
 
@@ -104,9 +128,9 @@ const Home = () => {
   };
 
   return (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto max-w-7xl mx-auto p-4 md:p-6 lg:p-8">
       <h1 className="text-3xl font-bold text-center text-gray-800 mt-6">
-        👋 Welcome Admin Dashboard
+         Welcome User Dashboard
       </h1>
 
       {/* Top bar: Items + export + PSO */}
@@ -131,18 +155,38 @@ const Home = () => {
         </div>
       </div>
 
-      {/* Tabs: created_at date */}
-      <div className="mt-6">
-        <div className="flex flex-wrap gap-2">
-          {dates.map((date) => (
-            <button
-              key={date}
-              onClick={() => { setSelectedDate(date); setCurrentPage(1); }}
-              className={`px-4 py-1 rounded-full border ${selectedDate === date ? "bg-red-500 text-white" : "bg-white hover:bg-gray-100"}`}
-            >
-              {date} <span className="ml-2 text-sm text-gray-600">({(usersByDate[date]||[]).length})</span>
-            </button>
-          ))}
+      {/* Date filter */}
+      <div className="mt-6 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <label className="text-sm font-medium text-gray-700" htmlFor="date-filter-select">
+            Filter by date
+          </label>
+          <span className="text-xs text-gray-500">
+            {dates.length} Dates Available
+          </span>
+        </div>
+
+        <div className="relative mt-3 max-w-md">
+          <select
+            id="date-filter-select"
+            value={selectedDate}
+            onChange={(e) => {
+              setSelectedDate(e.target.value);
+              setCurrentPage(1);
+            }}
+            className="block w-full appearance-none rounded-lg border border-gray-300 bg-white px-4 py-3 pr-10 text-sm text-gray-800 shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+          >
+            {dates.map((date) => (
+              <option key={date} value={date}>
+                {date} ({(usersByDate[date] || []).length})
+              </option>
+            ))}
+          </select>
+          <div className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-gray-400">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
         </div>
       </div>
 
@@ -199,30 +243,44 @@ const Home = () => {
       </table>
 
       {/* Pagination */}
-      <div className="pagination flex justify-end space-x-2 p-4">
-        <button
-          onClick={() => handlePageChange(currentPage - 1)}
-          disabled={currentPage === 1}
-          className={`px-3 py-1 border shadow rounded-lg ${currentPage === 1 ? "opacity-50 cursor-not-allowed" : "hover:bg-blue-100"}`}
-        >
-          Prev
-        </button>
-        {[...Array(totalPages)].map((_, index) => (
+      <div className="mt-4 flex flex-col gap-3 rounded-xl border border-gray-200 bg-white px-4 py-3 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+        <div className="text-sm text-gray-600">
+          Showing {users.length === 0 ? 0 : indexOfFirstItem + 1}-{Math.min(indexOfLastItem, users.length)} of {users.length} users
+        </div>
+
+        <div className="flex flex-wrap items-center justify-end gap-2">
           <button
-            key={index}
-            onClick={() => handlePageChange(index + 1)}
-            className={`px-3 py-1 border rounded-lg transition-colors ${currentPage === index + 1 ? "bg-red-500 text-white" : "hover:bg-blue-100"}`}
+            onClick={() => handlePageChange(currentPage - 1)}
+            disabled={currentPage === 1}
+            className={`inline-flex h-9 items-center rounded-lg border px-3 text-sm font-medium transition ${currentPage === 1 ? "cursor-not-allowed border-gray-200 text-gray-400" : "border-gray-300 bg-white text-gray-700 hover:border-blue-300 hover:bg-blue-50"}`}
           >
-            {index + 1}
+            Prev
           </button>
-        ))}
-        <button
-          onClick={() => handlePageChange(currentPage + 1)}
-          disabled={currentPage === totalPages}
-          className={`px-3 py-1 border shadow rounded-lg ${currentPage === totalPages ? "opacity-50 cursor-not-allowed" : "hover:bg-blue-100"}`}
-        >
-          Next
-        </button>
+
+          {getPaginationItems().map((item, index) =>
+            item === "..." ? (
+              <span key={`ellipsis-${index}`} className="px-1 text-gray-400">
+                ...
+              </span>
+            ) : (
+              <button
+                key={item}
+                onClick={() => handlePageChange(item)}
+                className={`inline-flex h-9 min-w-9 items-center justify-center rounded-lg border px-3 text-sm font-medium transition ${currentPage === item ? "border-red-500 bg-red-500 text-white shadow-sm" : "border-gray-300 bg-white text-gray-700 hover:border-blue-300 hover:bg-blue-50"}`}
+              >
+                {item}
+              </button>
+            )
+          )}
+
+          <button
+            onClick={() => handlePageChange(currentPage + 1)}
+            disabled={currentPage === totalPages}
+            className={`inline-flex h-9 items-center rounded-lg border px-3 text-sm font-medium transition ${currentPage === totalPages ? "cursor-not-allowed border-gray-200 text-gray-400" : "border-gray-300 bg-white text-gray-700 hover:border-blue-300 hover:bg-blue-50"}`}
+          >
+            Next
+          </button>
+        </div>
       </div>
     </div>
   );

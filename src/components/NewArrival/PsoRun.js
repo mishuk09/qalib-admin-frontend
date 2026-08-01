@@ -128,8 +128,8 @@ const PsoRun = () => {
 
       <div className="grid gap-6 lg:grid-cols-2">
         {renderPsoCard({
-          title: "PSO v1",
-          description: "Original survey-based grouping flow.",
+          title: "PSO version-1",
+          description: "Building strong teams while ensuring no team is left behind.",
           version: "v1",
           file: fileV1,
           setFile: setFileV1,
@@ -140,8 +140,8 @@ const PsoRun = () => {
         })}
 
         {renderPsoCard({
-          title: "PSO v2",
-          description: "Updated dataset slicing and grouping flow.",
+          title: "PSO version-2",
+          description: "Build strong teams and emphasise on the complementary strengths of team members.",
           version: "v2",
           file: fileV2,
           setFile: setFileV2,
