@@ -21,7 +21,7 @@ const ShowResource = () => {
     setError("");
 
     try {
-      const response = await axios.get("http://127.0.0.1:5000/api/training-resources");
+      const response = await axios.get("https://qalib.cloud/api/training-resources");
       setResources(response.data?.resources || []);
     } catch (err) {
       console.error("Error fetching resources:", err);
@@ -80,7 +80,7 @@ const ShowResource = () => {
       };
 
       const response = await axios.put(
-        `http://127.0.0.1:5000/api/admin/training-resources/${editingResource.id}`,
+        `https://qalib.cloud/api/admin/training-resources/${editingResource.id}`,
         payload,
         {
           headers: {
@@ -110,7 +110,7 @@ const ShowResource = () => {
 
     try {
       const token = localStorage.getItem("token");
-      await axios.delete(`http://127.0.0.1:5000/api/admin/training-resources/${resourceId}`, {
+      await axios.delete(`https://qalib.cloud/api/admin/training-resources/${resourceId}`, {
         headers: {
           ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },

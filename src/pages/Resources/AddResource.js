@@ -26,7 +26,7 @@ const AddResource = () => {
     try {
       const token = localStorage.getItem("token");
 
-      await axios.post("http://127.0.0.1:5000/api/admin/training-resources", formData, {
+      await axios.post("https://qalib.cloud/api/admin/training-resources", formData, {
         headers: {
           "Content-Type": "application/json",
           ...(token ? { Authorization: `Bearer ${token}` } : {}),

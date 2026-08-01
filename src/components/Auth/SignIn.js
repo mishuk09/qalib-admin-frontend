@@ -46,7 +46,7 @@ export default function SignIn() {
         };
 
         try {
-            const response = await axios.post('http://127.0.0.1:5000/api/admin/signin', userData);
+            const response = await axios.post('https://qalib.cloud/api/admin/signin', userData);
             console.log(response.data);
 
             // Save token to localStorage

@@ -18,7 +18,7 @@ const Home = () => {
   const fetchGroupedUsers = async () => {
     setLoading(true);
     try {
-      const response = await axios.get("http://127.0.0.1:5000/api/admin/users-by-date");
+      const response = await axios.get("https://qalib.cloud/api/admin/users-by-date");
       const data = response.data || {};
       const datesList = data.dates || ["All"];
       const grouped = data.usersByDate || { All: [] };
@@ -82,7 +82,7 @@ const Home = () => {
     if (!window.confirm("Are you sure you want to delete this user?")) return;
 
     try {
-      await axios.post("http://127.0.0.1:5000/api/admin/delete-user", { email });
+      await axios.post("https://qalib.cloud/api/admin/delete-user", { email });
       // Remove from local grouped state (immutable update)
       setUsersByDate((prev) => {
         const copy = { ...prev };
@@ -102,7 +102,7 @@ const Home = () => {
       // add createdDate as query param if not All
       const params = selectedDate && selectedDate !== "All" ? `?createdDate=${encodeURIComponent(selectedDate)}` : "";
       const response = await axios.get(
-        `http://127.0.0.1:5000/api/admin/export-users${params}`,
+        `https://qalib.cloud/api/admin/export-users${params}`,
         {
           responseType: "blob", // important for file download
         }
