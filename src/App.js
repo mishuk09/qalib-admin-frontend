@@ -1,6 +1,5 @@
 import { Route, Routes } from 'react-router-dom';
 import SignIn from './components/Auth/SignIn';
-import SignUp from './components/Auth/SignUp';
 import ProtectedRoute from './components/utills/ProtectedRoute';
 import UniversalNavbar from './components/utills/UniversalNavbar';
 
@@ -19,7 +18,6 @@ function App() {
       <Routes>
         {/* Public Routes */}
         <Route path='/signin' element={<SignIn />} />
-        <Route path='/signup' element={<SignUp />} />
      
         {/* Protected Routes */}
         <Route element={<ProtectedRoute />}>
